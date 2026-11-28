@@ -100,22 +100,6 @@
     if (clean !== "" && here.endsWith(clean)) a.setAttribute("aria-current", "page");
   });
 
-  /* Demo form handler — replace action with real endpoint in production */
-  document.querySelectorAll("form[data-demo]").forEach(function (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var note = form.querySelector(".form-note");
-      if (!note) {
-        note = document.createElement("p");
-        note.className = "form-note";
-        note.setAttribute("role", "status");
-        form.appendChild(note);
-      }
-      note.textContent = "Thank you — we received your request and will confirm by text or email within one business hour.";
-      form.reset();
-    });
-  });
-
   /* Parallax effect for hero */
   var heroMedia = document.querySelector(".hero__media img");
   if (heroMedia && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
