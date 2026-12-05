@@ -1593,3 +1593,12 @@ legend {
 .mb-4 { margin-bottom: var(--s-4); } .mb-5 { margin-bottom: var(--s-5); } .mb-6 { margin-bottom: var(--s-6); }
 .muted { color: var(--stone); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Keep the primary menu on one line on narrower desktops */
+@media (min-width: 64em) and (max-width: 74.99em) {
+  .nav-bar .brand { flex-shrink: 0; }
+  .nav-bar .brand img { width: 150px; height: auto; }
+  .nav-list { gap: 0; }
+  .nav-list a:not(.btn) { padding-inline: 0.5rem; white-space: nowrap; }
+  .nav-list .btn { padding-inline: 1rem; white-space: nowrap; }
+}
