@@ -1,0 +1,8 @@
+/* Holiday promo on the homepage. Remove with the banner when the offer ends. */
+.home-holiday-tag { text-decoration: none; background-image: none; display: inline-block; margin-bottom: 1.25rem; padding: .55rem 1.1rem; border: 1px solid #D4AF37; border-radius: 999px; background: rgba(20,48,42,.88); color: #FAF7F2; font-size: .9rem; line-height: 1.4; }
+.home-holiday-tag:hover, .home-holiday-tag:focus-visible { background: #14302A; color: #fff; }
+.home-holiday { background: #14302A; color: #F3EDE4; text-align: center; padding: 3.5rem 0; }
+.home-holiday h2 { color: #FAF7F2; -webkit-text-fill-color: #FAF7F2; background: none; max-width: 40rem; margin: 0 auto 1rem; }
+.home-holiday p { max-width: 36rem; margin: 0 auto 1.25rem; }
+.home-holiday p:last-child { margin-bottom: 0; }
+.home-holiday__tag { font-style: italic; font-size: 1.15rem; color: #E5C970; }

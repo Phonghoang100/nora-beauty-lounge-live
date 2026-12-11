@@ -1,0 +1,46 @@
+/* Holiday head spa page only */
+:root { --pine: #14302A; }
+.hol-hero { position: relative; margin-top: 5rem; min-height: 80svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; background: radial-gradient(120% 90% at 80% 10%, #2C5A4C 0%, var(--pine) 50%, #0B1B17 100%); }
+.hol-water { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.hol-hero__inner { padding-block: var(--s-8) var(--s-7); }
+.hol-hero h1 { color: var(--ivory); -webkit-text-fill-color: var(--ivory); background: none; margin-bottom: var(--s-4); }
+.hol-hero h1 span { display: block; animation: hol-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.hol-hero h1 span + span { animation-delay: .15s; font-style: italic; color: var(--champagne-light); -webkit-text-fill-color: var(--champagne-light); }
+.hol-hero__lede { color: var(--porcelain); max-width: 32rem; margin-bottom: var(--s-6); }
+@keyframes hol-rise { from { opacity: 0; transform: translateY(1.5rem); } }
+.hol-offer { text-align: center; padding: var(--s-6) var(--s-5); border: 1px dashed var(--champagne-deep); border-radius: var(--radius-lg); background: var(--white); }
+.hol-grid { display: grid; gap: var(--s-5); }
+@media (min-width: 40em) { .hol-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64em) { .hol-grid { grid-template-columns: repeat(3, 1fr); } }
+.hol-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-6) var(--s-5); background: var(--white); border-radius: var(--radius-lg); border-top: 3px solid var(--pine); box-shadow: var(--shadow-card); }
+.hol-card p { margin: 0; }
+.hol-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgba(229,201,112,.28) 50%, transparent 65%); transform: translateX(-110%); }
+.hol-card:hover::after, .hol-card:focus-within::after, .hol-card:active::after { transform: translateX(110%); transition: transform .9s ease; }
+.hol-card.in-view:hover { transform: translateY(-4px); }
+.hol-card__time, .hol-card__mix { font-size: .85rem; color: var(--stone); }
+.hol-card__price { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; color: var(--espresso); margin-top: auto !important; }
+.hol-flow { position: relative; list-style: none; padding: 0 0 0 2.25rem; display: grid; gap: var(--s-6); }
+.hol-flow::before { content: ""; position: absolute; left: .45rem; top: 0; bottom: 0; width: 2px; background: var(--champagne); transform-origin: top; transform: scaleY(var(--flow, 1)); }
+.hol-flow li { position: relative; }
+.hol-flow li::before { content: ""; position: absolute; left: -2.25rem; top: .4rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--pine); border: 2px solid var(--champagne); }
+.hol-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: .75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom)); background: rgba(26,22,20,.94); transform: translateY(110%); visibility: hidden; transition: transform .3s ease, visibility .3s; }
+.hol-bar .btn { width: 100%; }
+.hol-bar.is-on { transform: none; visibility: visible; }
+body.nav-open .hol-bar { display: none; }
+@media (min-width: 64em) { .hol-bar { display: none; } }
+@media (max-width: 63.99em) { body.holiday .site-footer { padding-bottom: 6rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .hol-hero h1 span { animation: none; }
+  .hol-card::after { display: none; }
+  .hol-bar { transition: none; }
+}
+.hol-offer { border-style: solid; }
+.hol-card__price s { font-size: .7em; font-weight: 500; color: var(--stone); margin-right: .4rem; }
+.hol-tag { display: inline-block; margin-bottom: var(--s-5); padding: .45rem 1.1rem; border: 1px solid var(--champagne); border-radius: var(--radius-pill); color: var(--ivory); font-family: var(--font-display); font-style: italic; font-size: 1.15rem; }
+.hol-hero .hol-tag + .eyebrow { display: flex; width: fit-content; }
+.hol-share { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; line-height: 1.3; color: var(--pine); margin-bottom: var(--s-3); }
+.section--dark.hol-halo { background: var(--pine); }
+.section--dark .lede { color: var(--champagne-light); }
+.hol-card .hol-card__halo { align-self: flex-start; margin-top: auto; padding: .25rem .75rem; border-radius: var(--radius-pill); background: var(--pine); color: var(--ivory); font-size: .8rem; font-weight: 400; }
+.hol-card .hol-card__halo + .hol-card__price { margin-top: 0 !important; }
+.hol-halo__art { display: block; width: min(100%, 26rem); aspect-ratio: 4 / 5; height: auto; margin-inline: auto; }
