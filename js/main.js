@@ -70,8 +70,11 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          io.unobserve(entry.target);
+          var el = entry.target;
+          el.classList.add("in-view");
+          io.unobserve(el);
+          /* Hand the element back to its own hover transitions once it has arrived */
+          setTimeout(function () { el.classList.remove("reveal", "in-view"); }, 1800);
         }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
@@ -103,12 +106,16 @@
   /* Parallax effect for hero */
   var heroMedia = document.querySelector(".hero__media img");
   if (heroMedia && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    var heroBox = heroMedia.closest(".hero"), ticking = false;
     window.addEventListener("scroll", function () {
-      var scrolled = window.pageYOffset;
-      var limit = document.querySelector(".hero").offsetHeight;
-      if (scrolled <= limit) {
-        heroMedia.style.transform = "translateY(" + scrolled * 0.5 + "px) scale(1.1)";
-      }
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        if (window.scrollY <= heroBox.offsetHeight) {
+          heroMedia.style.transform = "translateY(" + window.scrollY * 0.25 + "px) scale(1.1)";
+        }
+      });
     }, { passive: true });
   }
 })();

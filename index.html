@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/main.css?v=20261226e">
+  <link rel="stylesheet" href="css/experience.css?v=20261226e">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -117,7 +118,7 @@
         <div class="hero__inner">
           <a class="home-holiday-tag" href="/head-spa-holiday">Holiday duo offer: $50 off two head spas <span aria-hidden="true">&rarr;</span></a>
           <p class="eyebrow">Johns Creek, Georgia</p>
-          <h1>Wake up beautiful.</h1>
+          <h1><span class="word">Wake</span> <span class="word">up</span> <span class="word">beautiful.</span></h1>
           <p class="lede">Precision lash artistry in a calm, private lounge in Johns Creek, Georgia. One location, one standard of craft. Extensions, lifts, and brows are designed for your eye shape and your mornings.</p>
           <div class="btn-row">
             <a class="btn btn--gold" href="https://www.vagaro.com/norabeautylounge">Book Now</a>
@@ -224,12 +225,25 @@
 
     <!-- ================= TRUST ================= -->
     <section class="section" aria-labelledby="trust-heading">
-      <div class="container container--narrow reveal">
+      <div class="container">
+        <div class="section-head reveal">
         <p class="eyebrow">Why Clients Trust Nora Beauty Lounge</p>
         <h2 id="trust-heading">Craft you can verify, not just admire</h2>
-        <p class="mt-4">Every artist on our team completes our internal certification before taking clients, and continues supervised education after. You can read more about our training and standards on our <a href="/about">about page</a>.</p>
-        <p>Hygiene is not a marketing line here. Tools are sterilized between every client, disposables are single-use without exception, and lash beds are stripped and sanitized after each appointment. We follow hospital-grade sanitation protocols because your eyes deserve nothing less careful.</p>
-        <p>And we stand behind retention. If you lose more than a reasonable share of your set in the first seventy-two hours despite following <a href="/services/#aftercare">aftercare guidance</a>, we make it right at no charge. Clients from Alpharetta, Milton, Duluth, Suwanee, and Cumming drive past a dozen lash studios to reach us, and that only works if the lashes last.</p>
+        </div>
+        <div class="standards reveal">
+          <div>
+            <h3>Training</h3>
+            <p>Every artist on our team completes our internal certification before taking clients, and continues supervised education after. You can read more about our training and standards on our <a href="/about">about page</a>.</p>
+          </div>
+          <div>
+            <h3>Hygiene</h3>
+            <p>Hygiene is not a marketing line here. Tools are sterilized between every client, disposables are single-use without exception, and lash beds are stripped and sanitized after each appointment. We follow hospital-grade sanitation protocols because your eyes deserve nothing less careful.</p>
+          </div>
+          <div>
+            <h3>Retention</h3>
+            <p>And we stand behind retention. If you lose more than a reasonable share of your set in the first seventy-two hours despite following <a href="/services/#aftercare">aftercare guidance</a>, we make it right at no charge. Clients from Alpharetta, Milton, Duluth, Suwanee, and Cumming drive past a dozen lash studios to reach us, and that only works if the lashes last.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -363,12 +377,13 @@
     <!-- ================= LOCATIONS ================= -->
     <section class="section section--alt" aria-labelledby="locations-heading">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="split">
+        <div class="reveal">
           <p class="eyebrow">Our Location</p>
           <h2 id="locations-heading">Where can you find us in Johns Creek?</h2>
           <p class="mt-4">Our lounge is at 11600 Medlock Bridge Rd, Suite 130, in the heart of Johns Creek. Clients also reach us easily from Alpharetta, Milton, Duluth, Suwanee, and Cumming. Directions and parking notes are on the <a href="/contact">contact page</a>, and our full coverage is mapped under <a href="/service-areas">service areas</a>.</p>
         </div>
-        <div style="max-width: 36rem">
+        <div>
           <article class="card reveal">
             <div class="card__body">
               <h3>Johns Creek Lounge</h3>
@@ -379,6 +394,7 @@
               <a class="btn btn--ghost" href="/contact">Visit Johns Creek</a>
             </div>
           </article>
+        </div>
         </div>
       </div>
     </section>
@@ -470,7 +486,8 @@
     </div>
   </footer>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20261226e" defer></script>
+  <script src="js/experience.js?v=20261226e" defer></script>
   <script src="/js/reviews-highlight.js" defer></script>
 </body>
 </html>

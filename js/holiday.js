@@ -71,7 +71,7 @@
   hero.addEventListener("pointermove", function (e) { point(e, 0.35, 280); });
 
   function idle() {
-    if (visible && !document.hidden) drop(w * (0.45 + Math.random() * 0.45), h * (0.12 + Math.random() * 0.35), 0.45);
+    if (visible && !document.hidden && !document.documentElement.classList.contains("motion-off")) drop(w * (0.45 + Math.random() * 0.45), h * (0.12 + Math.random() * 0.35), 0.45);
   }
   idle();
   timer = setInterval(idle, 1900);

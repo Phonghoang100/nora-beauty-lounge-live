@@ -117,7 +117,7 @@
     }
   }
 
-  function loop(t) { frame(t); raf = requestAnimationFrame(loop); }
+  function loop(t) { if (!document.documentElement.classList.contains("motion-off")) frame(t); raf = requestAnimationFrame(loop); }
   function start() { if (!raf && !calm) raf = requestAnimationFrame(loop); }
   function stop() { cancelAnimationFrame(raf); raf = 0; }
 
