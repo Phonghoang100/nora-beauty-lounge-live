@@ -12,15 +12,40 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 
-  var live = PROD_HOSTS.indexOf(location.hostname) !== -1;
-  if (live) {
+  /* Nothing is loaded, stored or sent until the visitor accepts (see js/consent.js) */
+  var live = PROD_HOSTS.indexOf(location.hostname) !== -1, on = false, loaded = false;
+  function allowed() {
+    if (navigator.globalPrivacyControl === true) return false;
+    try {
+      var c = JSON.parse(localStorage.getItem("nora-consent"));
+      return !!c && c.analytics === true && Date.now() - c.at < 365 * 864e5;
+    } catch (err) { return false; }
+  }
+  function start() {
+    on = true;
+    window["ga-disable-" + GA_MEASUREMENT_ID] = false;
+    if (loaded || !live) return;
+    loaded = true;
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_MEASUREMENT_ID;
     document.head.appendChild(s);
+    window.gtag("js", new Date());
+    window.gtag("config", GA_MEASUREMENT_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
   }
-  window.gtag("js", new Date());
-  window.gtag("config", GA_MEASUREMENT_ID);
+  function stop() {
+    on = false;
+    window["ga-disable-" + GA_MEASUREMENT_ID] = true;
+    document.cookie.split(";").forEach(function (c) {
+      var name = c.split("=")[0].trim();
+      if (name.indexOf("_ga") !== 0) return;
+      ["", "; domain=" + location.hostname, "; domain=.norabeautylounge.com"].forEach(function (d) {
+        document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+      });
+    });
+  }
+  document.addEventListener("nora:consent", function (e) { if (e.detail.analytics) start(); else stop(); });
+  if (allowed()) start(); else stop();
 
   function where(el) {
     if (el.closest("header")) return "header";
@@ -29,6 +54,7 @@
   }
 
   document.addEventListener("click", function (e) {
+    if (!on) return;
     var a = e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
     var href = a.getAttribute("href") || "";

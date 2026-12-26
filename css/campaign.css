@@ -1,7 +1,7 @@
 /* Nora Beauty Lounge: campaign page components
    Built on the tokens in main.css (Design System v2.0). No new colors or fonts. */
 
-:root { --gold-text: #7F6410; } /* gold for small text: 4.8:1+ on white, ivory and porcelain */
+:root { --gold-text: #6E560C; } /* gold for small text: 4.8:1+ on white, ivory and porcelain */
 
 /* Fixed header must never cover anchor jumps or keyboard focus (WCAG 2.2 Focus Not Obscured) */
 html { scroll-padding-top: 6rem; }

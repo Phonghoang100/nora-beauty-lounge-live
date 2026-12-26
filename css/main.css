@@ -15,7 +15,7 @@
   --espresso: #1A1614;
   --espresso-soft: #2B2521;
   --ink: #443C35;
-  --stone: #6E6459;
+  --stone: #62584E;
   --white: #FFFFFF;
   --error: #A4413B;
   --success: #4F6B4A;
@@ -1327,7 +1327,7 @@ legend {
   background: var(--gradient-gold);
   opacity: 0.6;
 }
-.site-footer h4 {
+.site-footer h2 {
   display: flex;
   align-items: center;
   gap: 0.8rem;
@@ -1338,7 +1338,7 @@ legend {
   text-transform: uppercase;
   margin-bottom: var(--s-5);
 }
-.site-footer h4::after {
+.site-footer h2::after {
   content: "";
   flex: 0 0 2rem;
   height: 2px;

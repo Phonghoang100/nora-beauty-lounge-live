@@ -14,6 +14,8 @@
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     document.body.classList.toggle("nav-open", open);
     if (open) setHeaderHeight();
+    /* Keep keyboard and screen reader focus in the open menu */
+    document.querySelectorAll("main, .site-footer, .ribbon").forEach(function (el) { el.inert = open; });
   }
   if (toggle && drawer) {
     toggle.addEventListener("click", function () {
@@ -56,6 +58,24 @@
     window.addEventListener("load", function () { moveTo(current()); });
     window.addEventListener("resize", function () { moveTo(current()); });
   }
+
+  /* Keep the item you tab to clear of the fixed header and bottom bars */
+  document.addEventListener("focusin", function (e) {
+    var el = e.target;
+    if (!el.matches(":focus-visible") || el.closest(".site-header, .cc, .book-bar, .hol-bar, .motion-toggle, .skip-link, dialog")) return;
+    requestAnimationFrame(function () {
+      var low = window.innerHeight, high = header ? header.getBoundingClientRect().bottom : 0, box = el.getBoundingClientRect();
+      var jump = document.querySelector(".jump");
+      if (jump && !jump.contains(el)) high = Math.max(high, Math.min(jump.getBoundingClientRect().bottom, high + jump.offsetHeight));
+      document.querySelectorAll(".cc, .book-bar, .hol-bar").forEach(function (bar) {
+        if (bar.offsetHeight) low = Math.min(low, window.innerHeight - bar.offsetHeight);
+      });
+      var spot = document.querySelector(".motion-toggle"), t = spot && spot.getBoundingClientRect();
+      if (t && t.height && box.left < t.right && box.right < t.right + 60) low = Math.min(low, t.top);
+      var move = box.bottom > low - 12 ? Math.min(box.bottom - low + 24, box.top - high - 12) : box.top < high + 6 ? box.top - high - 24 : 0;
+      if (move) window.scrollBy({ top: move, behavior: "instant" });
+    });
+  });
 
   /* Header shadow on scroll */
   if (header) {
