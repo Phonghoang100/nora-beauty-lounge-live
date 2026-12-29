@@ -1,6 +1,6 @@
 /* Holiday head spa page only */
-:root { --pine: #14302A; }
-.hol-hero { position: relative; margin-top: 5rem; min-height: 80svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; background: radial-gradient(120% 90% at 80% 10%, #2C5A4C 0%, var(--pine) 50%, #0B1B17 100%); }
+:root { --pine: #161C33; }
+.hol-hero { position: relative; margin-top: 5rem; min-height: 80svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; background: radial-gradient(120% 90% at 80% 10%, #34406E 0%, var(--pine) 50%, #0A0D1A 100%); }
 .hol-water { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .hol-hero__inner { padding-block: var(--s-8) var(--s-7); }
 .hol-hero h1 { color: var(--ivory); -webkit-text-fill-color: var(--ivory); background: none; margin-bottom: var(--s-4); }
